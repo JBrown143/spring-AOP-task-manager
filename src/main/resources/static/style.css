@@ -1,0 +1,189 @@
+/* ==========================================
+   GENERAL PAGE STYLING
+   ========================================== */
+
+/* Apply styling to the entire webpage. */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #222;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* Main page headings. */
+h1 {
+    color: #1e293b;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+/* ==========================================
+   TABLE STYLING
+   ========================================== */
+
+/* Style the task list table. */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-top: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Style table headings and individual cells. */
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+/* Dark background for the table headings. */
+th {
+    background-color: #1e293b;
+    color: white;
+}
+
+/* Highlight a row when the mouse moves over it. */
+tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+/* ==========================================
+   BUTTONS AND LINKS
+   ========================================== */
+
+/* Style buttons and links that have button classes. */
+button, .button {
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+}
+
+/* Darken buttons when hovering over them. */
+button:hover, .button:hover {
+    background-color: #1d4ed8;
+}
+
+/* General hyperlink styling. */
+a {
+    color: #2563eb;
+    margin-right: 10px;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Give delete buttons a red background. */
+.danger {
+    background-color: #dc2626;
+}
+
+.danger:hover {
+    background-color: #b91c1c;
+}
+
+/* ==========================================
+   FORM STYLING
+   ========================================== */
+
+form {
+    margin-top: 20px;
+}
+
+/* Keep the delete form on the same line. */
+.inline {
+    display: inline;
+    margin: 0;
+}
+
+/* Add spacing between form fields. */
+.field {
+    margin-bottom: 20px;
+}
+
+/* Style the labels above input fields. */
+.field label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* Style text boxes, date inputs and textareas. */
+input[type="text"],
+input[type="date"],
+textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+/* Make form inputs consistent in width. */
+.field input[type="text"],
+.field input[type="date"],
+.field textarea {
+    width: 100%;
+    max-width: 500px;
+    display: block;
+}
+
+/* Highlight a field when the user clicks it. */
+input:focus,
+textarea:focus {
+    outline: 2px solid #2563eb;
+    border-color: #2563eb;
+}
+
+/* Allow the description box to resize vertically. */
+textarea {
+    resize: vertical;
+}
+
+/* ==========================================
+   SUCCESS AND ERROR MESSAGES
+   ========================================== */
+
+/* Green success message after CRUD operations. */
+.success {
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 15px;
+    border: 1px solid #86efac;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* Red text for error messages. */
+.error {
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+/* ==========================================
+   DETAIL AND ERROR PANELS
+   ========================================== */
+
+/* White containers for task details and errors. */
+.panel {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.panel p {
+    line-height: 1.6;
+}

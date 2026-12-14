@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Task Not Found</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<h1>Task Not Found</h1>
+
+<section class="panel">
+
+    <!-- Display the exception message. -->
+    <p class="error"
+       th:text="${errorMessage}">
+
+        The requested task could not be found.
+
+    </p>
+
+    <p>
+        The task may have been deleted,
+        or the ID may be incorrect.
+    </p>
+
+</section>
+
+<a class="button" th:href="@{/tasks}">
+    Return to Task List
+</a>
+
+</body>
+
+</html>
