@@ -120,3 +120,124 @@ version of the project.
 - Add task priority levels.
 - Add overdue task notifications.
 - Deploy the application to AWS.
+
+
+---
+
+## Assignment 2: Unit Testing a Spring Application
+
+### Overview
+
+This assignment extends the original Spring Boot
+Task Manager application by introducing automated
+testing with JUnit, Mockito, and MockMvc.
+
+The application was also upgraded from ArrayList-based
+storage to a relational H2 database using Spring Data
+JPA and Hibernate.
+
+### Technologies Used
+
+- Java 21
+- Spring Boot 4.2.0
+- Spring MVC
+- Spring Data JPA
+- Hibernate
+- H2 Database
+- Thymeleaf
+- Maven
+- JUnit
+- Mockito
+- MockMvc
+- Git and GitHub
+
+### Application Architecture
+
+Controller → Service → Repository → H2 Database
+
+### Automated Test Suite
+
+| Test Class | Tests | Purpose |
+|---|---:|---|
+| TaskUtilsTest | 5 | Overdue date logic, edge cases, and invalid inputs |
+| TaskRepositoryTest | 3 | Custom JPA repository queries |
+| TaskServiceTest | 7 | Business logic and mocked repository interactions |
+| TaskControllerTest | 4 | HTTP requests, views, validation, and redirects |
+| TaskmanagerApplicationTests | 1 | Spring application context |
+| Total | 20 | All tests passing |
+
+### Testing Concepts Demonstrated
+
+- @Test
+- @BeforeEach
+- assertEquals
+- assertTrue
+- assertFalse
+- assertThrows
+- @DataJpaTest
+- @Mock
+- @InjectMocks
+- @WebMvcTest
+- @MockitoBean
+- Mockito stubbing and verification
+- MockMvc HTTP request simulation
+- Independent test execution
+- Exception handling
+- Form validation
+
+### Running the Automated Tests
+
+Windows:
+
+```powershell
+.\mvnw.cmd clean test
+```
+
+Alternatively, with Maven installed:
+
+```bash
+mvn clean test
+```
+
+### Test Results
+
+- Tests run: 20
+- Failures: 0
+- Errors: 0
+- Skipped: 0
+- Build status: BUILD SUCCESS
+
+### Manual Functional Testing
+
+The running application was also manually tested
+to verify the following functionality:
+
+- Create new tasks
+- View task details
+- Search for tasks
+- Update existing tasks
+- Mark tasks as completed
+- Delete tasks
+
+### Database Configuration
+
+The application uses an H2 in-memory database.
+Data is not retained after the application shuts down.
+
+### Conclusion
+
+This assignment demonstrates automated testing
+across the utility, repository, service, and
+controller layers of a Spring Boot application.
+
+All 20 automated tests passed successfully.
+
+
+
+### Automated Test Results Screenshot
+
+The following screenshot demonstrates all 20
+automated tests passing with zero failures,
+zero errors, and zero skipped tests. 
+
+C:\Users\jbrow\Downloads\taskmanager\screenshots\assignment 2 all 20 tests.jpg

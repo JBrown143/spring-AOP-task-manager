@@ -1,6 +1,7 @@
 package com.example.taskmanager.service;
 
 import com.example.taskmanager.model.Task;
+import com.example.taskmanager.repository.TaskRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -8,29 +9,44 @@ import java.util.List;
 import java.util.Locale;
 import java.util.NoSuchElementException;
 
-// Tells Spring to create and manage this class.
+// Tells Spring to create and manage this service.
 @Service
 public class TaskService {
 
-    // Stores all of our Task objects in memory.
-    private final List<Task> tasks = new ArrayList<>();
+    // The repository handles database operations.
+    private final TaskRepository taskRepository;
 
-    // Keeps track of the next available task ID.
-    private long nextId = 1;
+    // Constructor dependency injection.
+    // Spring supplies the repository when it
+    // creates an instance of TaskService.
+    public TaskService(TaskRepository taskRepository) {
+        this.taskRepository = taskRepository;
+    }
 
     // READ: Retrieve all tasks or search by title.
     public List<Task> getAllTasks(String search) {
 
+        // Retrieve tasks from the database.
+        List<Task> tasks = taskRepository.findAll();
+
+        // If no search was provided, return all tasks.
+        if (search == null || search.isBlank()) {
+            return tasks;
+        }
+
         List<Task> results = new ArrayList<>();
 
+        // Convert the search term to lowercase
+        // for case-insensitive searching.
         String query = search.trim()
                 .toLowerCase(Locale.ROOT);
 
         for (Task task : tasks) {
 
-            if (task.getTitle()
-                    .toLowerCase(Locale.ROOT)
-                    .contains(query)) {
+            if (task.getTitle() != null &&
+                    task.getTitle()
+                            .toLowerCase(Locale.ROOT)
+                            .contains(query)) {
 
                 results.add(task);
             }
@@ -42,61 +58,55 @@ public class TaskService {
     // READ: Retrieve an individual task by ID.
     public Task getTaskById(Long id) {
 
-        for (Task task : tasks) {
-
-            if (task.getId().equals(id)) {
-                return task;
-            }
-        }
-
-        // If no matching task exists, throw an exception.
-        throw new NoSuchElementException(
-                "Task with ID " + id + " was not found."
-        );
+        // Search the database for the requested task.
+        // Throw an exception if it does not exist.
+        return taskRepository.findById(id)
+                .orElseThrow(() ->
+                        new NoSuchElementException(
+                                "Task with ID " + id
+                                        + " was not found."));
     }
 
-    // CREATE: Add a new task to the ArrayList.
+    // CREATE: Save a new task to the database.
     public void addTask(Task task) {
 
-        // Assign the task a unique ID.
-        task.setId(nextId);
+        // A new task must not have an existing ID.
+        // The database will generate one automatically.
+        task.setId(null);
 
-        // Increase the ID for the next task.
-        nextId++;
-
-        // Store the object in our ArrayList.
-        tasks.add(task);
+        taskRepository.save(task);
     }
 
     // UPDATE: Modify an existing task.
     public void updateTask(Long id, Task updatedTask) {
 
-        // Find the original task.
+        // Retrieve the original task.
+        // Throws an exception if it does not exist.
         Task existingTask = getTaskById(id);
 
-        // Replace its existing values with the new values.
+        // Replace the existing values.
         existingTask.setTitle(updatedTask.getTitle());
 
         existingTask.setDescription(
-                updatedTask.getDescription()
-        );
+                updatedTask.getDescription());
 
         existingTask.setDueDate(
-                updatedTask.getDueDate()
-        );
+                updatedTask.getDueDate());
 
         existingTask.setCompleted(
-                updatedTask.isCompleted()
-        );
+                updatedTask.isCompleted());
+
+        // Save the updated task to the database.
+        taskRepository.save(existingTask);
     }
 
-    // DELETE: Remove a task from the ArrayList.
+    // DELETE: Remove a task from the database.
     public void deleteTask(Long id) {
 
-        // Find the task that needs to be deleted.
+        // Verify that the task exists.
         Task task = getTaskById(id);
 
-        // Remove the object from the ArrayList.
-        tasks.remove(task);
+        // Delete the task from the database.
+        taskRepository.delete(task);
     }
 }
