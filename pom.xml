@@ -31,6 +31,13 @@
 		<maven.compiler.release>21</maven.compiler.release>
     </properties>
 	<dependencies>
+		<!-- Enables aspect-oriented programming (AOP).
+     Allows us to implement logging, performance monitoring
+     and validation without modifying business logic. -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-aspectj</artifactId>
+		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-thymeleaf</artifactId>
